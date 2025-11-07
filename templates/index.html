@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TB Detection AI - Early Detection of Tuberculosis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+            max-width: 1200px;
+        }
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+        .upload-area {
+            border: 3px dashed #4CAF50;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            margin: 20px;
+        }
+        .upload-area:hover {
+            background: #e8f5e8;
+            border-color: #45a049;
+        }
+        .upload-area.dragover {
+            background: #e8f5e8;
+            border-color: #45a049;
+            transform: scale(1.02);
+        }
+        .result-card {
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+        .result-card:hover {
+            transform: translateY(-5px);
+        }
+        .tb-positive {
+            border-left: 5px solid #dc3545;
+            background: linear-gradient(135deg, #fff5f5, #ffffff);
+        }
+        .tb-negative {
+            border-left: 5px solid #28a745;
+            background: linear-gradient(135deg, #f5fff5, #ffffff);
+        }
+        .prediction-confidence {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-3px);
+        }
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .medical-disclaimer {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .btn-custom {
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <h1><i class="fas fa-lungs"></i> TB Detection AI</h1>
+                <p class="lead">Early Detection of Tuberculosis using Artificial Intelligence</p>
+                <p>Upload chest X-ray images for instant TB screening</p>
+            </div>
+
+            <div class="container">
+                <!-- Medical Disclaimer -->
+                <div class="medical-disclaimer">
+                    <h6><i class="fas fa-exclamation-triangle"></i> Medical Disclaimer</h6>
+                    <p class="mb-0">This AI system is designed for screening purposes only and should not replace professional medical diagnosis. Always consult with healthcare professionals for accurate diagnosis and treatment.</p>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt fa-3x text-success mb-3"></i>
+                            <h4>Upload Chest X-ray Image</h4>
+                            <p class="text-muted">Drag and drop your image here or click to browse</p>
+                            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                            <button class="btn btn-success btn-custom" onclick="document.getElementById('fileInput').click()">
+                                <i class="fas fa-plus"></i> Choose Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Analyzing your X-ray image...</p>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" style="display: none;">
+                    <div class="row">
+                        <div class="col-lg-8 mx-auto">
+                            <div class="result-card" id="resultCard">
+                                <div class="card-body p-4">
+                                    <h4 class="card-title text-center mb-4">Analysis Results</h4>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <img id="resultImage" class="img-fluid rounded mb-3" style="max-height: 300px;">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div id="predictionResult">
+                                                <!-- Prediction results will be inserted here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="recommendation" class="mt-4">
+                                        <!-- Medical recommendation will be inserted here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <div class="row mt-5">
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                            <h5>AI-Powered Analysis</h5>
+                            <p>Advanced deep learning algorithms trained on thousands of chest X-rays for accurate TB detection.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                            <h5>Instant Results</h5>
+                            <p>Get screening results in seconds, enabling rapid decision-making for healthcare providers.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                            <h5>High Accuracy</h5>
+                            <p>State-of-the-art CNN architecture with optimized performance for medical imaging.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="row mt-5">
+                    <div class="col-12 text-center">
+                        <a href="/results" class="btn btn-outline-primary btn-custom me-3">
+                            <i class="fas fa-history"></i> View Results History
+                        </a>
+                        <a href="/about" class="btn btn-outline-info btn-custom">
+                            <i class="fas fa-info-circle"></i> About This Tool
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const resultsSection = document.getElementById('resultsSection');
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            // Validate file type
+            const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/bmp'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Please upload a valid image file (PNG, JPG, JPEG, GIF, BMP)');
+                return;
+            }
+
+            // Show loading spinner
+            uploadArea.style.display = 'none';
+            loadingSpinner.style.display = 'block';
+            resultsSection.style.display = 'none';
+
+            // Create FormData and send request
+            const formData = new FormData();
+            formData.append('file', file);
+
+            // Send prediction request
+            fetch('/predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                } else {
+                    displayResults(data);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred during prediction. Please try again.');
+            })
+            .finally(() => {
+                uploadArea.style.display = 'block';
+                loadingSpinner.style.display = 'none';
+            });
+        }
+
+        function displayResults(data) {
+            // Display image
+            document.getElementById('resultImage').src = 'data:image/jpeg;base64,' + data.image_base64;
+
+            // Display prediction result
+            const predictionResult = document.getElementById('predictionResult');
+            const resultCard = document.getElementById('resultCard');
+            
+            if (data.predicted_class === 'Tuberculosis') {
+                resultCard.className = 'card result-card tb-positive';
+                predictionResult.innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                        <h5 class="text-danger">Tuberculosis Detected</h5>
+                        <div class="prediction-confidence text-danger">
+                            ${(data.confidence * 100).toFixed(1)}%
+                        </div>
+                        <p class="text-muted">Confidence Level</p>
+                        <p><strong>Probability:</strong> ${data.probability.toFixed(4)}</p>
+                    </div>
+                `;
+            } else {
+                resultCard.className = 'card result-card tb-negative';
+                predictionResult.innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <h5 class="text-success">Normal Chest X-ray</h5>
+                        <div class="prediction-confidence text-success">
+                            ${(data.confidence * 100).toFixed(1)}%
+                        </div>
+                        <p class="text-muted">Confidence Level</p>
+                        <p><strong>Probability:</strong> ${data.probability.toFixed(4)}</p>
+                    </div>
+                `;
+            }
+
+            // Display recommendation
+            document.getElementById('recommendation').innerHTML = `
+                <div class="alert alert-info">
+                    <h6><i class="fas fa-user-md"></i> Medical Recommendation:</h6>
+                    <p class="mb-0">${data.recommendation}</p>
+                </div>
+            `;
+
+            // Show results section
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

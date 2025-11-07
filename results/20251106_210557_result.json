@@ -1,0 +1,9 @@
+{
+  "filename": "20251106_210557_Normal-3.png",
+  "predicted_class": "Tuberculosis",
+  "probability": 0.5010035037994385,
+  "confidence": 0.5010035037994385,
+  "threshold": 0.5,
+  "timestamp": "2025-11-06T21:05:57.400627",
+  "recommendation": "Low probability of Tuberculosis detected. Consider medical consultation for additional evaluation if symptoms persist."
+}

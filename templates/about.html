@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - TB Detection AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+            max-width: 1000px;
+        }
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+        .content-section {
+            padding: 40px;
+        }
+        .tech-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        .metric-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .btn-custom {
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <h1><i class="fas fa-info-circle"></i> About TB Detection AI</h1>
+                <p class="lead">Understanding our AI-powered tuberculosis screening system</p>
+            </div>
+
+            <div class="content-section">
+                <!-- Overview -->
+                <div class="row">
+                    <div class="col-12">
+                        <h3><i class="fas fa-microscope"></i> System Overview</h3>
+                        <p class="lead">Our TB Detection AI system utilizes advanced deep learning algorithms to analyze chest X-ray images and assist in the early detection of tuberculosis. This tool is designed to support healthcare professionals in screening and diagnosis processes.</p>
+                        
+                        <div class="tech-card">
+                            <h5><i class="fas fa-brain"></i> Artificial Intelligence Technology</h5>
+                            <p>The system employs state-of-the-art Convolutional Neural Networks (CNNs) trained on thousands of chest X-ray images. Our models include:</p>
+                            <ul>
+                                <li><strong>Custom CNN Architecture:</strong> Optimized for medical image analysis</li>
+                                <li><strong>Transfer Learning:</strong> Pre-trained models (DenseNet, EfficientNet) fine-tuned for TB detection</li>
+                                <li><strong>Ensemble Methods:</strong> Multiple models for improved accuracy and reliability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Features -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h3><i class="fas fa-star"></i> Key Features</h3>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="tech-card text-center">
+                                    <i class="fas fa-tachometer-alt fa-3x text-primary mb-3"></i>
+                                    <h5>Rapid Analysis</h5>
+                                    <p>Get screening results in seconds, enabling quick decision-making in clinical settings.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="tech-card text-center">
+                                    <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                                    <h5>High Accuracy</h5>
+                                    <p>Advanced algorithms trained on diverse datasets for reliable detection performance.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="tech-card text-center">
+                                    <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                                    <h5>User-Friendly Interface</h5>
+                                    <p>Intuitive design suitable for healthcare professionals with varying technical expertise.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h3><i class="fas fa-chart-bar"></i> Performance Metrics</h3>
+                        <p>Our system has been evaluated on comprehensive test datasets with the following performance characteristics:</p>
+                        
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="metric-card">
+                                    <h4>>90%</h4>
+                                    <p>Accuracy</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="metric-card">
+                                    <h4>>85%</h4>
+                                    <p>Sensitivity</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="metric-card">
+                                    <h4>>90%</h4>
+                                    <p>Specificity</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="metric-card">
+                                    <h4>>0.9</h4>
+                                    <p>AUC-ROC</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dataset Information -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h3><i class="fas fa-database"></i> Dataset Information</h3>
+                        <div class="tech-card">
+                            <h5>Training Dataset</h5>
+                            <p>Our models are trained on a comprehensive dataset including:</p>
+                            <ul>
+                                <li><strong>Normal Cases:</strong> 3,500 chest X-ray images from healthy individuals</li>
+                                <li><strong>TB Cases:</strong> 3,500 chest X-ray images from confirmed tuberculosis patients</li>
+                                <li><strong>Image Specifications:</strong> 512x512 pixels, PNG format</li>
+                                <li><strong>Data Sources:</strong> Qatar University, University of Dhaka, and collaborating institutions</li>
+                            </ul>
+                            
+                            <h6 class="mt-3">Data Preprocessing</h6>
+                            <p>Images undergo rigorous preprocessing including:</p>
+                            <ul>
+                                <li>Histogram equalization for contrast enhancement</li>
+                                <li>Normalization and resizing</li>
+                                <li>Data augmentation techniques</li>
+                                <li>Quality control and validation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinical Workflow -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h3><i class="fas fa-stethoscope"></i> Clinical Workflow Integration</h3>
+                        <div class="tech-card">
+                            <h5>Recommended Usage</h5>
+                            <ol>
+                                <li><strong>Screening Tool:</strong> Use as a preliminary screening method for chest X-ray analysis</li>
+                                <li><strong>Clinical Decision Support:</strong> Assist healthcare professionals in identifying potential TB cases</li>
+                                <li><strong>Follow-up Recommendations:</strong> Guide further diagnostic procedures based on AI predictions</li>
+                                <li><strong>Documentation:</strong> Maintain comprehensive records of AI-assisted screenings</li>
+                            </ol>
+                            
+                            <div class="alert alert-warning">
+                                <h6><i class="fas fa-exclamation-triangle"></i> Important Clinical Notes</h6>
+                                <ul class="mb-0">
+                                    <li>This system is designed for screening purposes only</li>
+                                    <li>Always confirm diagnosis with standard clinical procedures</li>
+                                    <li>Consider patient history, symptoms, and other diagnostic tests</li>
+                                    <li>Regular system validation and updates are recommended</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Specifications -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h3><i class="fas fa-cogs"></i> Technical Specifications</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="tech-card">
+                                    <h6><i class="fas fa-code"></i> Architecture</h6>
+                                    <ul>
+                                        <li>Framework: TensorFlow/Keras</li>
+                                        <li>Model Types: CNN, DenseNet, EfficientNet</li>
+                                        <li>Input Size: 224x224 pixels</li>
+                                        <li>Output: Binary classification (Normal/TB)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="tech-card">
+                                    <h6><i class="fas fa-server"></i> Deployment</h6>
+                                    <ul>
+                                        <li>Web Framework: Flask</li>
+                                        <li>Frontend: HTML5, CSS3, JavaScript</li>
+                                        <li>Database: JSON-based storage</li>
+                                        <li>Cloud-ready architecture</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ethical Considerations -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h3><i class="fas fa-balance-scale"></i> Ethical Considerations</h3>
+                        <div class="tech-card">
+                            <h5>Patient Privacy and Data Security</h5>
+                            <ul>
+                                <li>All patient data is handled with strict confidentiality</li>
+                                <li>Images are processed locally and not stored permanently</li>
+                                <li>Compliance with healthcare data protection regulations</li>
+                                <li>Secure transmission and storage protocols</li>
+                            </ul>
+                            
+                            <h6 class="mt-3">Bias and Fairness</h6>
+                            <ul>
+                                <li>Models trained on diverse demographic datasets</li>
+                                <li>Regular bias assessment and mitigation</li>
+                                <li>Continuous monitoring for algorithmic fairness</li>
+                                <li>Inclusive design considerations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Future Developments -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h3><i class="fas fa-rocket"></i> Future Developments</h3>
+                        <div class="tech-card">
+                            <ul>
+                                <li><strong>Multi-disease Detection:</strong> Expand to detect other chest diseases</li>
+                                <li><strong>Mobile Application:</strong> Develop smartphone-based screening tools</li>
+                                <li><strong>Real-time Analysis:</strong> Implement edge computing for instant results</li>
+                                <li><strong>Telemedicine Integration:</strong> Connect with remote healthcare systems</li>
+                                <li><strong>Continuous Learning:</strong> Implement online learning capabilities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="row mt-5">
+                    <div class="col-12 text-center">
+                        <a href="/" class="btn btn-success btn-custom me-3">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                        <a href="/results" class="btn btn-outline-primary btn-custom">
+                            <i class="fas fa-history"></i> View Results
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

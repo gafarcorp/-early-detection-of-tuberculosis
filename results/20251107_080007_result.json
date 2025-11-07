@@ -1,0 +1,10 @@
+{
+  "filename": "20251107_080007_Normal-1.png",
+  "predicted_class": "Normal",
+  "probability": 0.003775422228500247,
+  "confidence": 0.9962245225906372,
+  "threshold": 0.5,
+  "timestamp": "2025-11-07T08:00:07.763734",
+  "recommendation": "Normal chest X-ray appearance. Continue routine healthcare monitoring. Consult a doctor if respiratory symptoms develop.",
+  "image_url": "/uploads/20251107_080007_Normal-1.png"
+}

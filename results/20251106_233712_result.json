@@ -1,0 +1,9 @@
+{
+  "filename": "20251106_233712_Tuberculosis-112.png",
+  "predicted_class": "Tuberculosis",
+  "probability": 0.8085548877716064,
+  "confidence": 0.8085548877716064,
+  "threshold": 0.5,
+  "timestamp": "2025-11-06T23:37:12.908150",
+  "recommendation": "High probability of Tuberculosis detected. Immediate medical consultation and further diagnostic tests (sputum test, chest X-ray, CT scan) are strongly recommended."
+}

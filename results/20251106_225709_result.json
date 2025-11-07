@@ -1,0 +1,9 @@
+{
+  "filename": "20251106_225709_Tuberculosis-2.png",
+  "predicted_class": "Normal",
+  "probability": 0.22572997212409973,
+  "confidence": 0.7742700576782227,
+  "threshold": 0.5,
+  "timestamp": "2025-11-06T22:57:09.565837",
+  "recommendation": "Normal chest X-ray appearance. Continue routine healthcare monitoring. Consult a doctor if respiratory symptoms develop."
+}
